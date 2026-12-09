@@ -1,0 +1,7 @@
+model,absolute sensitivity RMSE ↓,centred response RMSE ↓,response amplitude,ensemble response gain → 1,ensemble centred response RMSE ↓,log-std slope vs IVAR scale
+Bayesian oracle,0,0,0.554,1,0,-0.500
+A — Flux only,0.1985 ± 0.0002,0.1983 ± 0.0000,0.000 ± 0.000,0.000 ± 0.000,0.01103 ± 0.00000,0.000 ± 0.000
+B — IVAR loss,0.1984 ± 0.00004,0.1983 ± 0.0000,0.000 ± 0.000,0.000 ± 0.000,0.01103 ± 0.00000,0.000 ± 0.000
+C — Input IVAR,0.1986 ± 0.0005,0.1984 ± 0.0004,-0.000 ± 0.001,0.001 ± 0.002,0.01200 ± 0.00039,-0.443 ± 0.009
+D — Weighted input,0.2061 ± 0.0031,0.2061 ± 0.0031,0.957 ± 0.012,0.431 ± 0.025,0.09726 ± 0.00368,-0.463 ± 0.002
+E — Joint IVAR,0.2373 ± 0.0164,0.2374 ± 0.0162,1.071 ± 0.107,0.465 ± 0.063,0.10174 ± 0.00278,-0.460 ± 0.019
