@@ -1,0 +1,4 @@
+model,log IVAR RMSE ↓,mean absolute relative IVAR error ↓
+D — Weighted input,n/a,n/a
+E — Joint IVAR,0.0938 ± 0.0106,0.0703 ± 0.0056
+F — Weighted input and output,0.4270 ± 0.0360,0.3483 ± 0.0477

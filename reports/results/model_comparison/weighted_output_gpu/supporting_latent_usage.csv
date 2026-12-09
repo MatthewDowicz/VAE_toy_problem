@@ -1,0 +1,4 @@
+model,"KL, most used dimension","KL, second dimension","KL, third dimension","KL, fourth dimension","KL, total","posterior std, min",IVAR log RMSE
+D — Weighted input,2.59 ± 0.02,0.00 ± 0.0002,0.00 ± 0.00004,0.00 ± 0.00003,2.59 ± 0.02,0.0084 ± 0.0008,n/a
+E — Joint IVAR,2.59 ± 0.02,1.98 ± 0.002,1.95 ± 0.02,0.00 ± 0.00007,6.53 ± 0.03,0.0090 ± 0.0025,0.0938 ± 0.0106
+F — Weighted input and output,3.22 ± 0.04,3.18 ± 0.02,2.01 ± 0.58,0.44 ± 0.75,8.85 ± 0.13,0.0021 ± 0.0003,0.4122 ± 0.0237

@@ -1,0 +1,5 @@
+model,absolute sensitivity RMSE ↓,centred response RMSE ↓,response amplitude,ensemble response gain → 1,ensemble centred response RMSE ↓,log-std slope vs IVAR scale
+Bayesian oracle,0,0,0.554,1,0,-0.500
+D — Weighted input,0.0073 ± 0.0031,0.0063 ± 0.0019,0.544 ± 0.008,1.000 ± 0.022,0.00068 ± 0.00011,-0.486 ± 0.010
+E — Joint IVAR,0.0137 ± 0.0026,0.0133 ± 0.0047,0.556 ± 0.023,0.997 ± 0.025,0.00140 ± 0.00014,-0.495 ± 0.011
+F — Weighted input and output,0.1981 ± 0.1256,0.1827 ± 0.1221,0.164 ± 0.437,0.766 ± 0.124,0.03056 ± 0.01154,-0.914 ± 0.123

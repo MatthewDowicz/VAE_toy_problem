@@ -1,0 +1,4 @@
+decoded spectra,minimum predicted normalized IVAR,pixels below IVAR floor (%),nonfinite flux pixels (%),maximum |recovered flux − continuum|
+Decoder at posterior latent mean,0.00881,0,0,3.755
+Decoded posterior draws,0.000523,0.0006803,0,96.81
+Decoded prior draws,1.11e-06,1.672,0,745.5

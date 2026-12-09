@@ -1,0 +1,5 @@
+model,Wasserstein-1 ↓,dispersion ratio → 1,manifold RMSE ↓,"outside [0, 1] ↓",line-flux sum RMSE ↓
+Intrinsic truth (this sample),0.0034,0.995,0,0,0
+D — Weighted input,0.0109 ± 0.0028,0.975 ± 0.003,0.0022 ± 0.0001,0.0053 ± 0.0064,0.0037 ± 0.0008
+E — Joint IVAR,0.0120 ± 0.0009,0.975 ± 0.007,0.0044 ± 0.0002,0.0127 ± 0.0043,0.0087 ± 0.0030
+F — Weighted input and output,1.4023 ± 0.5703,25.636 ± 9.754,2.6466 ± 0.9549,0.1962 ± 0.0324,14.7017 ± 5.5308

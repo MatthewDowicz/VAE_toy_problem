@@ -1,0 +1,5 @@
+model,Wasserstein-1 ↓,dispersion ratio → 1,manifold RMSE ↓,"outside [0, 1] ↓",line-flux sum RMSE ↓,"dispersion ratio, low S/N → 1",90% interval coverage,posterior std / exact
+Exact posterior samples,0.0033,0.996,0,0,0,1.009,0.899,1
+D — Weighted input,0.0034 ± 0.0013,0.992 ± 0.007,0.0022 ± 0.0001,0.0031 ± 0.0040,0.0037 ± 0.0009,0.981 ± 0.010,0.847 ± 0.021,0.99 ± 0.01
+E — Joint IVAR,0.0038 ± 0.0016,0.993 ± 0.011,0.0044 ± 0.0002,0.0071 ± 0.0036,0.0077 ± 0.0019,0.985 ± 0.006,0.827 ± 0.026,1.00 ± 0.01
+F — Weighted input and output,0.0703 ± 0.0157,1.416 ± 0.181,0.2815 ± 0.0348,0.0641 ± 0.0073,0.6936 ± 0.0850,2.299 ± 0.183,0.748 ± 0.091,3.72 ± 0.66

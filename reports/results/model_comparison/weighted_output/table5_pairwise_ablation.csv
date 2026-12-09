@@ -1,0 +1,4 @@
+comparison,change,α RMSE: old → new,Δ α MSE [95% CI],Δ posterior-sample W1 [95% CI],Δ ensemble response MSE [95% CI]
+D → E,also reconstruct IVAR,0.0410 → 0.0416,"+0.000048 [+0.000036, +0.000061]","+0.0006 [-0.0014, +0.0024]","+0.0000015 [+0.0000012, +0.0000019]"
+D → F,reconstruct weighted flux and IVAR,0.0410 → 0.1721,"+0.027955 [+0.026750, +0.029241]","+0.0667 [+0.0620, +0.0705]","+0.0010222 [+0.0008081, +0.0012484]"
+E → F,switch to weighted flux and linear IVAR targets,0.0416 → 0.1721,"+0.027906 [+0.026709, +0.029219]","+0.0661 [+0.0610, +0.0702]","+0.0010207 [+0.0007892, +0.0012663]"
