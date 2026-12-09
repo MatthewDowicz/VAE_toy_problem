@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ivar-vae"
+version = "0.1.0"
+description = "IVAR-aware variational autoencoders: a controlled toy study against an analytical oracle"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+  { name = "Matthew Dowicz", email = "mdowicz@uci.edu" },
+]
+
+# The data generator, the analytical benchmark and the metrics need only the core
+# install. Models, training and model evaluation need the `train` group as well.
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.14",
+  "matplotlib",
+  "pyyaml",
+]
+
+# ---- Optional dependency groups ----
+# train    : the InfoVAE models, training, evaluation and tracking
+# notebook : the two notebooks
+# dev      : test + lint tooling (the tests need the train group too)
+[project.optional-dependencies]
+train    = ["jax>=0.6", "equinox>=0.12", "optax>=0.2.5", "wandb", "pillow"]
+notebook = ["jupyter", "ipykernel", "pandas"]
+dev      = ["pytest", "pytest-cov", "ruff"]
+all      = ["ivar-vae[train,notebook,dev]"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ivar_vae"]
+
+# ---- pytest ----
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+minversion = "8.0"
+addopts = "--strict-markers --strict-config -ra"
+
+# ---- ruff ----
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes
+  "I",   # isort
+  "B",   # flake8-bugbear
+  "UP",  # pyupgrade
+]
+ignore = [
+  "E501",  # line too long (formatter handles wrapping)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"*.ipynb" = ["E402"]  # notebooks put src/ on sys.path before importing the package
+
+[tool.ruff.lint.isort]
+known-first-party = ["ivar_vae"]
