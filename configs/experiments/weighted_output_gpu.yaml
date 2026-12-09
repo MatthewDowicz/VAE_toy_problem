@@ -1,0 +1,9 @@
+# Matched-backend rerun of Model F with the frozen validation-pilot weight.
+name: weighted_output_gpu
+description: Model F on CUDA for comparison with the wavelength-dependent D and E runs
+blocks:
+  - group: regional-snr-weighted-output-gpu-v1
+    dataset: regional_snr
+    models: [weighted_output]
+    seeds: [42, 43, 44]
+    output: runs/gpu/{dataset}/{model}/seed{seed}

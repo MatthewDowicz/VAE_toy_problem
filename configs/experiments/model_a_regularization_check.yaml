@@ -1,0 +1,32 @@
+# Supplementary diagnostic, not part of the primary comparison.
+#
+# The shared regularization of the ablation is the value at which the normalized
+# chi-squared objective of Models B-E is the negative ELBO of the true noise model. Model
+# A's MSE objective implies unit noise variance in every pixel, so the same coefficient is
+# far weaker for it, and Model A overfits the noise of the noisiest training spectra.
+#
+# This asks whether Model A's deficit is an artefact of that choice: Model A alone, at
+# the pilot's reference regularization (r = 1) and at ten times it (r = 10), on both
+# noise regimes, with the full training budget. The base values are pinned as in the
+# pilot, so r is relative to beta_kl = 1e-4 and lambda_mmd = 1e-3; the ablation itself
+# corresponds to r = 0.245.
+name: model_a_regularization_check
+description: Model A at stronger regularization than the shared ablation value
+defaults:
+  beta_kl: 0.0001
+  lambda_mmd: 0.001
+blocks:
+  - group: model-a-regularization-check
+    dataset: variable_snr
+    models: [flux_only]
+    seeds: [42]
+    sweep:
+      regularization_scale: [1.0, 10.0, 100.0]
+    output: runs/supplementary/model_a_regularization/{dataset}/r{regularization_scale}/seed{seed}
+  - group: model-a-regularization-check
+    dataset: regional_snr
+    models: [flux_only]
+    seeds: [42]
+    sweep:
+      regularization_scale: [1.0, 10.0, 100.0]
+    output: runs/supplementary/model_a_regularization/{dataset}/r{regularization_scale}/seed{seed}

@@ -1,0 +1,17 @@
+# The primary experiment: five models x two heteroscedastic noise regimes x three
+# training seeds = 30 runs, all with the shared configuration in configs/base.yaml and
+# the model definitions in configs/model/. The dataset is fixed; the seeds are training
+# seeds (initialization, minibatch order, latent noise).
+name: primary_ablation
+description: Five-model ablation on spectrum-dependent and wavelength-dependent noise
+blocks:
+  - group: variable-snr-v1
+    dataset: variable_snr
+    models: [flux_only, loss_ivar, input_ivar, weighted_input, joint_ivar]
+    seeds: [42, 43, 44]
+    output: runs/{dataset}/{model}/seed{seed}
+  - group: regional-snr-v1
+    dataset: regional_snr
+    models: [flux_only, loss_ivar, input_ivar, weighted_input, joint_ivar]
+    seeds: [42, 43, 44]
+    output: runs/{dataset}/{model}/seed{seed}

@@ -1,0 +1,23 @@
+# Model E only: the weight gamma of the log-IVAR reconstruction term relative to the
+# flux term. The aim is a reasonable scale for the joint loss, not to tune Model E until
+# it wins. Validation data only. Run after the regularization has been frozen in
+# configs/base.yaml.
+#
+# Selection rule, fixed before the pilot results were looked at (validation data only):
+#   1. Discard a gamma at which Model E does not reconstruct IVAR: RMS error of
+#      log(IVAR) above 0.25.
+#   2. Among the rest, choose the gamma with the smallest oracle gap of the flux
+#      inference (posterior-mean alpha against the Bayesian posterior mean).
+#   3. If the oracle gaps agree within 5%, keep the reference gamma = 0.001.
+name: joint_loss_pilot
+description: gamma_ivar of Model E
+defaults:
+  epochs: 30
+blocks:
+  - group: joint-loss-pilot
+    dataset: regional_snr
+    models: [joint_ivar]
+    seeds: [42]
+    sweep:
+      gamma_ivar: [0.0003, 0.001, 0.003]
+    output: runs/pilots/joint_loss/{dataset}/{model}/gamma{gamma_ivar}/seed{seed}

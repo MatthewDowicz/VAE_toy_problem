@@ -1,0 +1,49 @@
+# The one hyperparameter study before the ablation: is the latent regularization too
+# strong, too weak or about right? beta_kl and lambda_mmd are scaled together,
+#
+#     beta_kl = r * 1e-4,    lambda_mmd = r * 1e-3,
+#
+# on the noiseless control (Model A) and on a representative model of the central
+# experiment (Model D, wavelength-dependent noise). Validation data only.
+#
+# r = 0.1, 1 and 10 are the planned weak, reference and strong settings. r = 0.245 is
+# added because it is the value at which the normalized chi-squared objective equals the
+# negative ELBO of the true noise model: with L_rec = mean_i (w_i / w_bar) r_i^2 the
+# Gaussian log-likelihood is (N_pixels * w_bar / 2) * L_rec, so the ELBO-matched
+# coefficient is beta_kl = 2 / (N_pixels * w_bar) = 2 / (256 * 318.2) = 2.45e-5.
+#
+# The base values are pinned here so the pilot stays reproducible after base.yaml is
+# updated with the chosen setting.
+#
+# Selection rule, fixed before the pilot results were looked at (validation data only):
+#   1. Discard a scale if the noiseless control fails at it: decoder-at-mean alpha RMSE
+#      above 0.02, manifold RMSE above 0.005, or prior-sample dispersion ratio outside
+#      0.9-1.1. Regularization that strong destroys intrinsic information.
+#   2. Discard a scale if Model D's latents are pathological: smallest posterior standard
+#      deviation below 1e-4, or no latent dimension carrying information.
+#   3. Among the rest, choose the scale at which Model D's posterior is closest to the
+#      exact posterior: first by the median ratio of its posterior standard deviation to
+#      the exact one (closest to 1), then by the dispersion ratio of posterior samples at
+#      low S/N (closest to the exact posterior's), then by the oracle gap.
+#   4. If two scales cannot be told apart, keep the reference r = 1.
+name: regularization_pilot
+description: KL and MMD strength, scaled together
+defaults:
+  epochs: 30
+  beta_kl: 0.0001
+  lambda_mmd: 0.001
+blocks:
+  - group: regularization-pilot
+    dataset: regional_snr
+    models: [weighted_input]
+    seeds: [42]
+    sweep:
+      regularization_scale: [0.1, 0.245, 1.0, 10.0]
+    output: runs/pilots/regularization/{dataset}/{model}/r{regularization_scale}/seed{seed}
+  - group: regularization-pilot
+    dataset: clean
+    models: [flux_only]
+    seeds: [42]
+    sweep:
+      regularization_scale: [0.1, 0.245, 1.0, 10.0]
+    output: runs/pilots/regularization/{dataset}/{model}/r{regularization_scale}/seed{seed}

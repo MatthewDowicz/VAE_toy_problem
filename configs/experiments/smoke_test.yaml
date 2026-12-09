@@ -1,0 +1,12 @@
+# Phase 0: implementation check. 100 optimization steps of every model on the
+# wavelength-dependent dataset, to confirm that each compiles, produces finite losses
+# and gradients, evaluates, and saves a checkpoint that reloads. No scientific content.
+name: smoke_test
+description: 100-step implementation check of all five models
+blocks:
+  - group: smoke-test
+    dataset: regional_snr
+    models: [flux_only, loss_ivar, input_ivar, weighted_input, joint_ivar]
+    seeds: [42]
+    max_steps: 100
+    output: runs/smoke_test/{dataset}/{model}/seed{seed}

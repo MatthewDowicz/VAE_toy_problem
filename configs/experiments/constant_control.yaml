@@ -1,0 +1,11 @@
+# Phase 2: with constant IVAR the normalized chi-squared equals the MSE, so Models A and
+# B have the same objective and, with matched seeds, should follow the same trajectory.
+# A large difference here means an implementation error.
+name: constant_control
+description: Models A and B on constant-IVAR data
+blocks:
+  - group: constant-ivar-control
+    dataset: constant_snr
+    models: [flux_only, loss_ivar]
+    seeds: [42]
+    output: runs/controls/{dataset}/{model}/seed{seed}

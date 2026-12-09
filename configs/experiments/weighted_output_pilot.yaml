@@ -1,0 +1,18 @@
+# The observed training-channel variances are 0.0974 and 2.912. Their ratio is 0.0335.
+# Validation-only selection at epoch 12, seed 42:
+#   1. Require normalized IVAR RMSE at the posterior latent mean <= 0.35 (about 20%
+#      of the training-mean IVAR baseline RMSE) and finite decoded fluxes.
+#   2. Among eligible candidates, minimize the validation alpha oracle gap MSE.
+#   3. If 0.033 is within 5% of the smallest eligible gap, keep 0.033.
+name: weighted_output_pilot
+description: IVAR channel weight of Model F on validation
+defaults:
+  epochs: 12
+blocks:
+  - group: weighted-output-pilot
+    dataset: regional_snr
+    models: [weighted_output]
+    seeds: [42]
+    sweep:
+      gamma_ivar: [0.01, 0.033, 0.1]
+    output: runs/pilots/weighted_output/{dataset}/{model}/gamma{gamma_ivar}/seed{seed}

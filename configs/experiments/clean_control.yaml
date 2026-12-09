@@ -1,0 +1,11 @@
+# Phase 1: can the architecture and the InfoVAE objective learn the intrinsic family when
+# there is no measurement noise at all? If not, failures on noisy data say nothing about
+# IVAR. Model A, noiseless spectra.
+name: clean_control
+description: Model A on noiseless spectra
+blocks:
+  - group: clean-control
+    dataset: clean
+    models: [flux_only]
+    seeds: [42]
+    output: runs/controls/{dataset}/{model}/seed{seed}
