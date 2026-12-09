@@ -1,0 +1,8 @@
+# Model B - IVAR weights the reconstruction loss; the encoder still sees flux alone.
+name: loss_ivar
+model_id: B
+
+input_representation: flux
+output_representation: flux
+reconstruction_loss: weighted_chi2
+

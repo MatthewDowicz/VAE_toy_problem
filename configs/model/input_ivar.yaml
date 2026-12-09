@@ -1,0 +1,8 @@
+# Model C - the encoder also receives the normalized IVAR.
+name: input_ivar
+model_id: C
+
+input_representation: flux_ivar
+output_representation: flux
+reconstruction_loss: weighted_chi2
+

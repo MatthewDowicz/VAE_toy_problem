@@ -1,0 +1,8 @@
+# Model A - flux-only baseline: no measurement uncertainties used anywhere.
+name: flux_only
+model_id: A
+
+input_representation: flux
+output_representation: flux
+reconstruction_loss: mse
+

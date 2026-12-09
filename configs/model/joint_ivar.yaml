@@ -1,0 +1,14 @@
+# Model E - as D, and the decoder also reconstructs the IVAR.
+name: joint_ivar
+model_id: E
+
+input_representation: weighted_flux_ivar
+output_representation: weighted_flux_ivar
+reconstruction_loss: joint
+
+# Weight of the log-IVAR reconstruction term relative to the flux term.
+# Frozen on 2026-11-25 from the joint-loss pilot (configs/experiments/joint_loss_pilot.yaml,
+# results in reports/results/pilots/): of 0.0003, 0.001 and 0.003, all of which
+# reconstruct IVAR (RMS error of log IVAR 0.11, 0.09, 0.06), this one left the flux
+# inference closest to the Bayesian posterior mean (oracle gap 0.030, 0.033, 0.039).
+gamma_ivar: 0.0003

@@ -1,0 +1,8 @@
+# Model F reconstructs the two channels supplied to its encoder.
+name: weighted_output
+model_id: F
+input_representation: weighted_flux_ivar
+output_representation: weighted_flux_norm_ivar
+reconstruction_loss: weighted_channels
+# Selected by the wavelength-dependent validation pilot in weighted_output_pilot.yaml.
+gamma_ivar: 0.033

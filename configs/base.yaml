@@ -1,0 +1,44 @@
+# Shared by every model of a comparison. Model-specific settings live in configs/model/.
+# Architecture and optimizer are untuned starting values. The regularization was set by
+# the pilot in configs/experiments/regularization_pilot.yaml before the ablation.
+
+architecture:
+  hidden_dims: [128, 64, 32]    # encoder widths; the decoder mirrors them
+  activation: silu
+  latent_dim: 4                 # 1 intrinsic degree of freedom, plus room for IVAR in Model E
+
+training:
+  optimizer: adam
+  learning_rate: 0.001
+  batch_size: 256
+  epochs: 100
+  shuffle: true
+  drop_last: true
+
+regularization:
+  # L = L_rec + beta_kl * KL + lambda_mmd * MMD.
+  # KL is summed over latent dimensions and averaged over the batch.
+  #
+  # Frozen on 2026-11-25 from the regularization pilot
+  # (configs/experiments/regularization_pilot.yaml, results in
+  # reports/results/pilots/): 0.245 times the starting values 1e-4 and 1e-3.
+  # beta_kl = 2 / (N_pixels * mean training IVAR) makes the normalized chi-squared
+  # objective the negative ELBO of the true noise model; at this value Model D's
+  # posterior width matched the exact posterior (median ratio 1.02), against 0.67 at
+  # r = 0.1, 1.97 at r = 1 and 5.3 at r = 10. Shared by all models.
+  beta_kl: 0.0000245
+  lambda_mmd: 0.000245
+  mmd_kernel: rbf               # k(x, y) = exp(-|x - y|^2 / (2 bandwidth^2))
+  mmd_bandwidth: 2.0
+  mmd_estimator: biased
+
+logging:
+  train_every_steps: 100
+  validation_every_epochs: 1
+  figures_every_epochs: 10
+  checkpoint_every_epochs: 10
+
+wandb:
+  project: ivar-vae
+  entity: mdowicz
+  mode: online                  # online | offline | disabled

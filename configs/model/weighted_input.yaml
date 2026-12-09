@@ -1,0 +1,8 @@
+# Model D - the encoder receives IVAR-weighted flux and IVAR (natural parameters).
+name: weighted_input
+model_id: D
+
+input_representation: weighted_flux_ivar
+output_representation: flux
+reconstruction_loss: weighted_chi2
+
