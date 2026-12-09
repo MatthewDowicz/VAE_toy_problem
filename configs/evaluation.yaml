@@ -1,0 +1,55 @@
+# Evaluation settings shared by the analytical benchmarks and by every model.
+# Changing anything here means rebuilding the benchmarks.
+
+seed: 12345
+
+# Spectra used for the per-epoch validation during training.
+validation_subset_size: 2000
+
+posterior:
+  mean_draws_training: 64       # decoded posterior draws per spectrum, during training
+  mean_draws_final: 256         # and for the final evaluation
+  population_draws_per_observation: 1
+  population_sampling_repeats: 5
+  credible_level: 0.90
+
+prior:
+  n_samples: 10000
+
+snr:
+  # Ten logarithmic bins of effective S/N from 1 to 50: the bins of the pre-training
+  # figures (metrics.SNR_BIN_EDGES). The last bin includes its upper edge.
+  bin_range: [1.0, 50.0]
+  n_bins: 10
+  low_snr_max: 3.0              # low: S_eff < 3
+  medium_snr_max: 10.0          # medium: 3 <= S_eff < 10; high: S_eff >= 10
+
+line_windows:
+  # The two halves of the spectrum, as in the pre-training line-flux figure.
+  line_1: [0.0, 0.5]
+  line_2: [0.5, 1.0]
+
+# Effective S/N of the example spectra in the reconstruction figure (the same spectra
+# as in the analytical posterior figure).
+example_snrs: [1.2, 2.5, 6.0, 25.0]
+
+sensitivity:
+  # Smooth conflicting-line profile: line 1 alone gives alpha_line_1, line 2 alone
+  # gives alpha_line_2. w1 / w2 is swept at fixed w1 + w2 = total_ivar.
+  alpha_line_1: 0.8
+  alpha_line_2: 0.2
+  boundary: 0.5
+  n_ratios: 41
+  min_ratio: 0.04
+  max_ratio: 25.0
+  total_ivar: 26.0
+  # Ensemble of real noisy spectra: w1 / w2 changed by these factors at fixed total.
+  n_ensemble_spectra: 256
+  ensemble_min_factor: 0.5
+  ensemble_max_factor: 2.0
+  n_ensemble_factors: 9
+  # The same spectra with their whole IVAR profile multiplied by a common factor.
+  absolute_scale_factors: [0.5, 1.0, 2.0]
+
+bootstrap:
+  n_resamples: 1000
