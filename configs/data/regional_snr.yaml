@@ -1,0 +1,26 @@
+# Regime 3 - wavelength-dependent S/N (the central experiment).
+# The two halves of each spectrum have independently sampled noise levels.
+name: regional_snr
+version: v1
+
+n_pixels: 256
+wavelength_range: [0.0, 1.0]
+
+continuum: 1.0
+line_centers: [0.30, 0.70]
+line_width: 0.025
+amplitude: 1.0
+
+alpha_distribution: uniform
+alpha_range: [0.0, 1.0]
+
+noise_regime: regional
+snr_distribution: log_uniform
+snr_range: [1.0, 50.0]
+region_boundary: 0.5
+
+n_train: 50000
+n_val: 10000
+n_test: 10000
+
+data_seed: 42

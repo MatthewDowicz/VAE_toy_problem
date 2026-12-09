@@ -1,0 +1,25 @@
+# Regime 1 - constant S/N.
+# Every pixel of every spectrum has S/N = 10. Loss-equivalence sanity check.
+name: constant_snr
+version: v1
+
+n_pixels: 256
+wavelength_range: [0.0, 1.0]
+
+continuum: 1.0
+line_centers: [0.30, 0.70]
+line_width: 0.025
+amplitude: 1.0
+
+alpha_distribution: uniform
+alpha_range: [0.0, 1.0]
+
+noise_regime: constant
+snr_distribution: fixed
+snr_fixed: 10.0
+
+n_train: 50000
+n_val: 10000
+n_test: 10000
+
+data_seed: 42
