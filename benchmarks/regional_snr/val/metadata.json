@@ -1,0 +1,79 @@
+{
+  "dataset_name": "regional_snr",
+  "dataset_version": "v1",
+  "data_seed": 42,
+  "split": "val",
+  "n_spectra": 10000,
+  "dataset_sha256": "c254609fa3bb86a511e3f8462ba1ffd76e8e6c38099be239754f873bb5b7d378",
+  "evaluation_config": {
+    "seed": 12345,
+    "validation_subset_size": 2000,
+    "posterior": {
+      "mean_draws_training": 64,
+      "mean_draws_final": 256,
+      "population_draws_per_observation": 1,
+      "population_sampling_repeats": 5,
+      "credible_level": 0.9
+    },
+    "prior": {
+      "n_samples": 10000
+    },
+    "snr": {
+      "bin_range": [
+        1.0,
+        50.0
+      ],
+      "n_bins": 10,
+      "low_snr_max": 3.0,
+      "medium_snr_max": 10.0
+    },
+    "line_windows": {
+      "line_1": [
+        0.0,
+        0.5
+      ],
+      "line_2": [
+        0.5,
+        1.0
+      ]
+    },
+    "example_snrs": [
+      1.2,
+      2.5,
+      6.0,
+      25.0
+    ],
+    "sensitivity": {
+      "alpha_line_1": 0.8,
+      "alpha_line_2": 0.2,
+      "boundary": 0.5,
+      "n_ratios": 41,
+      "min_ratio": 0.04,
+      "max_ratio": 25.0,
+      "total_ivar": 26.0,
+      "n_ensemble_spectra": 256,
+      "ensemble_min_factor": 0.5,
+      "ensemble_max_factor": 2.0,
+      "n_ensemble_factors": 9,
+      "absolute_scale_factors": [
+        0.5,
+        1.0,
+        2.0
+      ]
+    },
+    "bootstrap": {
+      "n_resamples": 1000
+    }
+  },
+  "sensitivity": {
+    "training_ivar_range": [
+      1.0,
+      2500.0
+    ],
+    "smooth_in_training_ivar_range": true,
+    "ensemble_in_training_ivar_range": true,
+    "absolute_in_training_ivar_range": true,
+    "regional_profiles_in_training_distribution": true
+  },
+  "package_version": "0.1.0"
+}

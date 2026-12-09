@@ -1,0 +1,300 @@
+{
+  "config": {
+    "name": "constant_snr",
+    "version": "v1",
+    "n_pixels": 256,
+    "wavelength_range": [
+      0.0,
+      1.0
+    ],
+    "continuum": 1.0,
+    "line_centers": [
+      0.3,
+      0.7
+    ],
+    "line_width": 0.025,
+    "amplitude": 1.0,
+    "alpha_distribution": "uniform",
+    "alpha_range": [
+      0.0,
+      1.0
+    ],
+    "noise_regime": "constant",
+    "snr_distribution": "fixed",
+    "snr_range": [
+      1.0,
+      50.0
+    ],
+    "snr_fixed": 10.0,
+    "region_boundary": 0.5,
+    "n_train": 50000,
+    "n_val": 10000,
+    "n_test": 10000,
+    "data_seed": 42
+  },
+  "splits": {
+    "train": {
+      "n": 50000,
+      "sha256": "c1a91096fb9e575bdd8718052e60f99360deec4c39e441b55af6c9859e04cc78",
+      "checks": {
+        "alpha mean": {
+          "value": 0.4978231513601949,
+          "ok": true,
+          "expected": "0.5 +/- 5.2e-03"
+        },
+        "alpha variance": {
+          "value": 0.08363623612507098,
+          "ok": true,
+          "expected": "0.0833333 +/- 1.3e-03"
+        },
+        "alpha ~ uniform (KS p)": {
+          "value": 0.13754224788092895,
+          "ok": true,
+          "expected": "> 0.001"
+        },
+        "line-flux conservation (max rel. dev.)": {
+          "value": 1.1102230246251565e-15,
+          "ok": true,
+          "expected": "< 1e-10"
+        },
+        "pixel residual mean": {
+          "value": -0.0002043065016286567,
+          "ok": true,
+          "expected": "0 +/- 1.1e-03"
+        },
+        "pixel residual variance": {
+          "value": 1.000285730463825,
+          "ok": true,
+          "expected": "1 +/- 1.6e-03"
+        },
+        "pixel residual mean by S/N bin (worst, in std. errors)": {
+          "value": 0.7309491614189566,
+          "ok": true,
+          "expected": "< 4"
+        },
+        "pixel residual std by S/N bin (worst, in std. errors)": {
+          "value": 0.7227956225725847,
+          "ok": true,
+          "expected": "< 4"
+        },
+        "MLE residual mean": {
+          "value": 0.0018731757798626243,
+          "ok": true,
+          "expected": "0 +/- 1.8e-02"
+        },
+        "MLE residual variance": {
+          "value": 0.9961173284336003,
+          "ok": true,
+          "expected": "1 +/- 2.5e-02"
+        },
+        "MLE residuals ~ N(0, 1) (KS p)": {
+          "value": 0.8534430751334915,
+          "ok": true,
+          "expected": "> 0.001"
+        },
+        "MLE empirical MSE / theoretical MSE": {
+          "value": 0.9961208372211026,
+          "ok": true,
+          "expected": "1 +/- 2.5e-02"
+        },
+        "constrained MLE inside the prior range": {
+          "value": 1.0,
+          "ok": true,
+          "expected": "all inside"
+        },
+        "posterior means inside the prior range": {
+          "value": 1.0,
+          "ok": true,
+          "expected": "all inside"
+        },
+        "posterior normalization (max |integral - 1|)": {
+          "value": 1.154870542530162e-07,
+          "ok": true,
+          "expected": "< 1e-4"
+        },
+        "posterior PIT ~ uniform (KS p)": {
+          "value": 0.8736096252624411,
+          "ok": true,
+          "expected": "> 0.001"
+        },
+        "posterior samples inside the prior range": {
+          "value": 1.0,
+          "ok": true,
+          "expected": "all inside"
+        },
+        "posterior-sample W1 to population (seed mean)": {
+          "value": 0.0021963873788868214,
+          "ok": true,
+          "expected": "< 0.01"
+        },
+        "posterior-sample dispersion ratio (seed mean)": {
+          "value": 1.0015242021441153,
+          "ok": true,
+          "expected": "1 +/- 0.02"
+        },
+        "posterior-sample dispersion ratio (seed std)": {
+          "value": 0.0004032051945967897,
+          "ok": true,
+          "expected": "reported"
+        },
+        "posterior-mean dispersion ratio": {
+          "value": 0.9991295670432813,
+          "ok": true,
+          "expected": "reported"
+        },
+        "law of total variance: between + within": {
+          "value": 0.0836139544916379,
+          "ok": true,
+          "expected": "0.0833333 +/- 1.3e-03"
+        },
+        "alpha RMSE: unconstrained MLE": {
+          "value": 0.020994882669028832,
+          "ok": true,
+          "expected": "reported"
+        },
+        "alpha RMSE: constrained MLE": {
+          "value": 0.020759356071976248,
+          "ok": true,
+          "expected": "<= unconstrained"
+        },
+        "alpha RMSE: Bayesian posterior mean": {
+          "value": 0.020602942568950604,
+          "ok": true,
+          "expected": "<= constrained"
+        }
+      }
+    },
+    "val": {
+      "n": 10000,
+      "sha256": "b5c67e58a785527e6ddc9cc80c522e1612c2cad7db261cc7e10cd292ae122e74",
+      "checks": {
+        "alpha mean": {
+          "value": 0.4968187045553761,
+          "ok": true,
+          "expected": "0.5 +/- 1.2e-02"
+        },
+        "alpha variance": {
+          "value": 0.08256113617356668,
+          "ok": true,
+          "expected": "0.0833333 +/- 3.0e-03"
+        },
+        "alpha ~ uniform (KS p)": {
+          "value": 0.21979010487260486,
+          "ok": true,
+          "expected": "> 0.001"
+        },
+        "line-flux conservation (max rel. dev.)": {
+          "value": 1.1102230246251565e-15,
+          "ok": true,
+          "expected": "< 1e-10"
+        },
+        "pixel residual mean": {
+          "value": -0.0005677985324667713,
+          "ok": true,
+          "expected": "0 +/- 2.5e-03"
+        },
+        "pixel residual variance": {
+          "value": 1.0005046071131634,
+          "ok": true,
+          "expected": "1 +/- 3.5e-03"
+        },
+        "pixel residual mean by S/N bin (worst, in std. errors)": {
+          "value": 0.908477651946834,
+          "ok": true,
+          "expected": "< 4"
+        },
+        "pixel residual std by S/N bin (worst, in std. errors)": {
+          "value": 0.5708257768797508,
+          "ok": true,
+          "expected": "< 4"
+        },
+        "MLE residual mean": {
+          "value": -0.015101595882632952,
+          "ok": true,
+          "expected": "0 +/- 4.0e-02"
+        },
+        "MLE residual variance": {
+          "value": 1.018217945368009,
+          "ok": true,
+          "expected": "1 +/- 5.7e-02"
+        },
+        "MLE residuals ~ N(0, 1) (KS p)": {
+          "value": 0.14141314622498768,
+          "ok": true,
+          "expected": "> 0.001"
+        },
+        "MLE empirical MSE / theoretical MSE": {
+          "value": 1.0184460035662113,
+          "ok": true,
+          "expected": "1 +/- 5.7e-02"
+        },
+        "constrained MLE inside the prior range": {
+          "value": 1.0,
+          "ok": true,
+          "expected": "all inside"
+        },
+        "posterior means inside the prior range": {
+          "value": 1.0,
+          "ok": true,
+          "expected": "all inside"
+        },
+        "posterior normalization (max |integral - 1|)": {
+          "value": 3.3235788343688455e-07,
+          "ok": true,
+          "expected": "< 1e-4"
+        },
+        "posterior PIT ~ uniform (KS p)": {
+          "value": 0.3143672671610379,
+          "ok": true,
+          "expected": "> 0.001"
+        },
+        "posterior samples inside the prior range": {
+          "value": 1.0,
+          "ok": true,
+          "expected": "all inside"
+        },
+        "posterior-sample W1 to population (seed mean)": {
+          "value": 0.0035145800758440045,
+          "ok": true,
+          "expected": "< 0.01"
+        },
+        "posterior-sample dispersion ratio (seed mean)": {
+          "value": 0.9968286604383507,
+          "ok": true,
+          "expected": "1 +/- 0.02"
+        },
+        "posterior-sample dispersion ratio (seed std)": {
+          "value": 0.000676543761130781,
+          "ok": true,
+          "expected": "reported"
+        },
+        "posterior-mean dispersion ratio": {
+          "value": 0.9938927907952934,
+          "ok": true,
+          "expected": "reported"
+        },
+        "law of total variance: between + within": {
+          "value": 0.08274413992771198,
+          "ok": true,
+          "expected": "0.0833333 +/- 3.0e-03"
+        },
+        "alpha RMSE: unconstrained MLE": {
+          "value": 0.021228848788306498,
+          "ok": true,
+          "expected": "reported"
+        },
+        "alpha RMSE: constrained MLE": {
+          "value": 0.020960901703122328,
+          "ok": true,
+          "expected": "<= unconstrained"
+        },
+        "alpha RMSE: Bayesian posterior mean": {
+          "value": 0.020765562764278687,
+          "ok": true,
+          "expected": "<= constrained"
+        }
+      }
+    }
+  },
+  "all_ok": true
+}

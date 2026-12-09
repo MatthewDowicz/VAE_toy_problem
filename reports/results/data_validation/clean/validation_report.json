@@ -1,0 +1,100 @@
+{
+  "config": {
+    "name": "clean",
+    "version": "v1",
+    "n_pixels": 256,
+    "wavelength_range": [
+      0.0,
+      1.0
+    ],
+    "continuum": 1.0,
+    "line_centers": [
+      0.3,
+      0.7
+    ],
+    "line_width": 0.025,
+    "amplitude": 1.0,
+    "alpha_distribution": "uniform",
+    "alpha_range": [
+      0.0,
+      1.0
+    ],
+    "noise_regime": "clean",
+    "snr_distribution": "none",
+    "snr_range": [
+      1.0,
+      50.0
+    ],
+    "snr_fixed": null,
+    "region_boundary": 0.5,
+    "n_train": 50000,
+    "n_val": 10000,
+    "n_test": 10000,
+    "data_seed": 42
+  },
+  "splits": {
+    "train": {
+      "n": 50000,
+      "sha256": "131a10bbe3cf07a0f2afbfe76230299e232279249a64bcfa1e311cf037e0cbaf",
+      "checks": {
+        "alpha mean": {
+          "value": 0.4978231513601949,
+          "ok": true,
+          "expected": "0.5 +/- 5.2e-03"
+        },
+        "alpha variance": {
+          "value": 0.08363623612507098,
+          "ok": true,
+          "expected": "0.0833333 +/- 1.3e-03"
+        },
+        "alpha ~ uniform (KS p)": {
+          "value": 0.13754224788092895,
+          "ok": true,
+          "expected": "> 0.001"
+        },
+        "line-flux conservation (max rel. dev.)": {
+          "value": 1.1102230246251565e-15,
+          "ok": true,
+          "expected": "< 1e-10"
+        },
+        "flux_obs == flux_true": {
+          "value": 1.0,
+          "ok": true,
+          "expected": "identical"
+        }
+      }
+    },
+    "val": {
+      "n": 10000,
+      "sha256": "df756f0be9620cc0847511a5ac20f63bdc0b00c6b15cc1a22e137342b16016d0",
+      "checks": {
+        "alpha mean": {
+          "value": 0.4968187045553761,
+          "ok": true,
+          "expected": "0.5 +/- 1.2e-02"
+        },
+        "alpha variance": {
+          "value": 0.08256113617356668,
+          "ok": true,
+          "expected": "0.0833333 +/- 3.0e-03"
+        },
+        "alpha ~ uniform (KS p)": {
+          "value": 0.21979010487260486,
+          "ok": true,
+          "expected": "> 0.001"
+        },
+        "line-flux conservation (max rel. dev.)": {
+          "value": 1.1102230246251565e-15,
+          "ok": true,
+          "expected": "< 1e-10"
+        },
+        "flux_obs == flux_true": {
+          "value": 1.0,
+          "ok": true,
+          "expected": "identical"
+        }
+      }
+    }
+  },
+  "all_ok": true
+}
